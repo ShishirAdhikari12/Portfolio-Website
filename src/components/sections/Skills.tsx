@@ -15,9 +15,9 @@ const Skills = () => {
       <SectionHeading>
         A focused technical toolkit.
       </SectionHeading>
-      <SmallText>
+      {/* <SmallText>
         The stack below reflects the user’s actual development direction. Do not add unnecessary tools or unrelated technologies.
-      </SmallText>
+      </SmallText> */}
 
 
       {/* skill cards  */}

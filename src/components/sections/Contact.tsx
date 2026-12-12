@@ -5,7 +5,7 @@ import SectionTitle from "../common/SectionTitle"
 import { contacts } from "@/data/Contacts"
 import { ArrowUpRight, Copy, Check, Download } from "lucide-react"
 import { useState } from "react";
-import SmallText from "../common/SmallText"
+// import SmallText from "../common/SmallText"
 import SecondaryButton from "../common/SecondaryButton"
 
 const Contact = () => {
@@ -139,7 +139,7 @@ const Contact = () => {
       </div>
 
 
-      <div className="mt-10"><SmallText>Contact links and resume should be connected in the final version.</SmallText></div>
+      {/* <div className="mt-10"><SmallText>Contact links and resume should be connected in the final version.</SmallText></div> */}
 
     </Section>
   )
