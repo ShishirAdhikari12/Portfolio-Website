@@ -1,10 +1,11 @@
 import Layout from "./components/layout/Layout2"
 import About from "./components/sections/About2"
-import Contact from "./components/sections/Contact"
-import DeveloperSnapshot from "./components/sections/DeveloperSnapshot"
-import Education from "./components/sections/Education"
+import Contact from "./components/sections/Contact2"
+// import DeveloperSnapshot from "./components/sections/DeveloperSnapshot"
+import Education from "./components/sections/Education2"
 import Hero from "./components/sections/Hero2"
-import Projects from "./components/sections/Projects"
+import LearningPath from "./components/sections/LearningPath"
+import Projects from "./components/sections/Projects2"
 import Skills from "./components/sections/Skills2"
 
 function App() {
@@ -16,7 +17,8 @@ function App() {
         <About />
         <Skills />
         <Projects />
-        <DeveloperSnapshot />
+        {/* <DeveloperSnapshot /> */}
+        <LearningPath />
         <Education />
         <Contact />
       </Layout>
