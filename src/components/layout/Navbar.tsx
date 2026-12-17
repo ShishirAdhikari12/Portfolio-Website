@@ -21,7 +21,7 @@ function Navbar() {
             <nav
                 className={`bg-background flex flex-col sm:flex-row sm:items-center sm:justify-between
                 justify-center gap-3 sm:gap-0 px-4 sm:px-8 md:px-12 lg:px-20
-                border-b transition-[padding] duration-300 ease-in-out
+                 transition-[padding] duration-300 ease-in-out
                 ${scrolled
                         ? "py-3 sm:py-5"
                         : "py-4 sm:py-14"
