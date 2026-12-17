@@ -1,13 +1,19 @@
-interface SectionTitleProps {
-  children: React.ReactNode;
+import type { ReactNode } from "react";
+
+interface ColoredTitleProps {
+  children: ReactNode;
+  className?: string;
 }
 
 export default function ColoredTitle({
   children,
-}: SectionTitleProps) {
+  className = "",
+}: ColoredTitleProps) {
   return (
-    <h2 className="font-semibold text-primary text-xs my-4 uppercase ">
+    <p
+      className={`text-xs font-semibold uppercase tracking-[0.35em] text-primary ${className}`}
+    >
       {children}
-    </h2>
+    </p>
   );
 }

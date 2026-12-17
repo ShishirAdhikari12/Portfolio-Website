@@ -1,5 +1,5 @@
 export interface Skills {
     title: string;
-    Heading: string;
+    heading: string;
     skillList: string[];
 }
