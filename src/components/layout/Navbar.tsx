@@ -17,9 +17,9 @@ function Navbar() {
     const links = ["About", "Skills", "Projects", "Contact"];
 
     return (
-        <header className="sticky top-0 z-50 bg-background">
+        <header className="fixed top-0 left-0 w-full z-50">
             <nav
-                className={`flex flex-col sm:flex-row sm:items-center sm:justify-between
+                className={`bg-background flex flex-col sm:flex-row sm:items-center sm:justify-between
                 justify-center gap-3 sm:gap-0 px-4 sm:px-8 md:px-12 lg:px-20
                 border-b transition-[padding] duration-300 ease-in-out
                 ${scrolled

@@ -14,7 +14,9 @@ export default function Layout({ children }: LayoutProps) {
       <div className="min-h-screen bg-background text-foreground">
         <div className="w-full max-w-screen-2xl mx-auto">
           <Navbar />
-          <main>{children}</main>
+          <main className="pt-24 sm:pt-36">
+            {children}
+            </main>
           <Footer />
         </div>
       </div>
