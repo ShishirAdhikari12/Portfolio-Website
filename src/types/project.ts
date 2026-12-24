@@ -1,4 +1,4 @@
-export type ProjectStatus = "In Progress" | "Completed" | "Live";
+export type ProjectStatus = "In Progress" | "Completed" | "Live" | "Team Project";
 
 export type Project = {
   status: ProjectStatus;

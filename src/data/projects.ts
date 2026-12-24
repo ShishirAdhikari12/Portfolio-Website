@@ -5,7 +5,7 @@ export const projects: Project[] = [
     status: "In Progress",
     title: "KinmelHub",
     description:
-      "A multivendor marketplace project focused on product, order, and payment flow logic.",
+      "A multivendor marketplace where vendors can manage products, customers can place orders, and administrators oversee the platform.",
     stack: [
       "Laravel 13.29.0",
       "React",
@@ -14,36 +14,41 @@ export const projects: Project[] = [
       "daisyUI",
     ],
     keyFeatures: [
-      "Product management structure",
-      "Order validation flow",
-      "eSewa integration planning",
+      "Multi-vendor product management",
+      "Order management",
+      "Role-based access",
+      "Media uploads",
+      "eSewa payment integration (planned)",
     ],
     purpose:
-      "Built to demonstrate marketplace logic, modern stack usage, and structured application design.",
+      "Built to explore scalable marketplace architecture, payment integration, and modular Laravel development.",
     links: {
       github: "https://github.com/ShishirAdhikari12/kinmelhub-marketplace",
     },
   },
   {
-    status: "Completed",
+    status: "Live",
     title: "TaskFlow",
     description:
-      "A task management application focused on clean workflow, pagination, and a polished modern UI.",
+      "A task management application for organizing work with authentication, image uploads, pagination, and a responsive interface.",
     stack: [
       "Laravel 13.25",
-      "Sail",
-      "MySQL",
-      "Inertia React",
+      "React",
+      "TypeScript",
+      "Inertia.js",
       "Tailwind CSS",
+      "MySQL",
+      "Docker",
     ],
     keyFeatures: [
+      "Task CRUD",
       "Pagination",
-      "Image upload",
+      "Image uploads",
       "Dark mode preference",
-      "Docker-based development setup",
+      "Docker-based development",
     ],
     purpose:
-      "Built to show practical product development, UI consistency, and backend organization.",
+      "Built to demonstrate clean CRUD architecture, backend organization, and a polished user experience.",
     links: {
       github: "https://github.com/ShishirAdhikari12/project-management",
       liveDemo: "https://taskflow-vmo6.onrender.com/",
@@ -53,25 +58,58 @@ export const projects: Project[] = [
     status: "Live",
     title: "MediumClone",
     description:
-      "A Medium-style publishing platform with posts, categories, user profiles, claps, follow/unfollow, scheduled publishing, and media handling.",
+      "A Medium-inspired publishing platform with articles, categories, user profiles, scheduled publishing, and social interactions.",
     stack: [
       "Laravel 12.50",
-      "Breeze",
-      "Spatie MediaLibrary v11.21",
+      "React",
+      "TypeScript",
+      "Inertia.js",
+      "Tailwind CSS",
+      "Spatie MediaLibrary",
       "Spatie Sluggable",
       "Cloudinary",
     ],
     keyFeatures: [
-      "Posts and categories",
+      "Article publishing",
+      "Categories and tags",
       "Scheduled publishing",
-      "Claps and follow/unfollow",
-      "Avatar, bio, and username support",
+      "Claps",
+      "Follow/unfollow users",
+      "Profile customization",
     ],
     purpose:
-      "Built as a real content platform with strong backend structure and media handling.",
+      "Built to practice advanced Laravel features including media management, content workflows, and user engagement.",
     links: {
       github: "https://github.com/ShishirAdhikari12/MediumClone",
       liveDemo: "https://medium-clone1829.onrender.com/",
+    },
+  },
+  {
+    status: "Team Project",
+    title: "Inventory Management System",
+    description:
+      "A collaborative inventory management system for managing products, suppliers, inventory, and stock movement with an administrative dashboard.",
+    stack: [
+      "Laravel 12",
+      "React",
+      "TypeScript",
+      "Inertia.js",
+      "Tailwind CSS",
+      "MySQL",
+    ],
+    keyFeatures: [
+      "Product management",
+      "Supplier management",
+      "Inventory tracking",
+      "Dashboard statistics",
+      "Authentication",
+      "Role-based access",
+    ],
+    purpose:
+      "Built collaboratively as a college project to practice full-stack Laravel development and real-world inventory management workflows.",
+    links: {
+      github: "https://github.com/Foolmannn/mis-inventory-management-system",
+      liveDemo: "https://mis-inventory-management-system.onrender.com/",
     },
   },
 ];

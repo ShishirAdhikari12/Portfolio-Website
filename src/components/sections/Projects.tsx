@@ -26,8 +26,8 @@ const Projects = () => {
 
       {/* project cards  */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-6">
-        {projects.map((project, index) => (
-          <ProjectCard key={index} project={project} index={index} />
+        {projects.map((project) => (
+          <ProjectCard key={project.title} project={project} />
         ))}
       </div>
 
