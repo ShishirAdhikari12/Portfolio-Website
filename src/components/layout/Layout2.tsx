@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import Footer from "./Footer2";
 import FloatingActions from "./FloatingActions";
-import Navbar from "./Navbar2";
+import Navbar from "./Navbar3";
 
 interface LayoutProps {
   children: ReactNode;
