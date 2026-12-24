@@ -46,6 +46,7 @@ export const projects: Project[] = [
       "Built to show practical product development, UI consistency, and backend organization.",
     links: {
       github: "https://github.com/ShishirAdhikari12/project-management",
+      liveDemo: "https://taskflow-vmo6.onrender.com/",
     },
   },
   {
