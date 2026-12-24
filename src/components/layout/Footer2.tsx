@@ -1,10 +1,24 @@
 import SmallText from "../common/SmallText";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { MdEmail } from "react-icons/md";
 
 export default function Footer() {
   const links = [
-    { label: "GitHub", href: "https://github.com/ShishirAdhikari12" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/shishir--adhikari/" },
-    { label: "Email", href: "mailto:shishiradhikari1829@example.com" },
+    {
+      label: "GitHub",
+      href: "https://github.com/ShishirAdhikari12",
+      icon: FaGithub,
+    },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/shishir--adhikari/",
+      icon: FaLinkedin,
+    },
+    {
+      label: "Email",
+      href: "mailto:shishiradhikari1829@example.com",
+      icon: MdEmail,
+    },
   ];
 
   return (
@@ -19,17 +33,22 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-wrap gap-4">
-            {links.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target={link.label === "Email" ? undefined : "_blank"}
-                rel={link.label === "Email" ? undefined : "noopener noreferrer"}
-                className="text-sm text-muted-foreground transition-colors hover:text-primary"
-              >
-                {link.label}
-              </a>
-            ))}
+            {links.map((link) => {
+              const Icon = link.icon;
+
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target={link.label === "Email" ? undefined : "_blank"}
+                  rel={link.label === "Email" ? undefined : "noopener noreferrer"}
+                  className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+                >
+                  <Icon className="h-4 w-4" />
+                  {link.label}
+                </a>
+              );
+            })}
           </div>
         </div>
 
