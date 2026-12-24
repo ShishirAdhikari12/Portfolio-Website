@@ -1,0 +1,119 @@
+import MainButton from "../common/MainButton";
+import Section from "../common/Section";
+
+import { ArrowRight, Download } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
+
+const technologies = [
+  "Laravel",
+  "PHP",
+  "REST APIs",
+  "MySQL",
+  "React",
+];
+
+const Hero = () => {
+  return (
+    <Section id="hero" className="md:pt-8">
+      <div className="grid min-h-[calc(100vh-96px)] items-center gap-10 lg:grid-cols-[1fr_420px]">
+
+        {/* Image */}
+        <div className="order-1 flex justify-center lg:order-2 lg:justify-end">
+          <div className="aspect-square w-56 overflow-hidden rounded-full shadow-2xl sm:w-72 lg:w-96">
+            <img
+              src="/profile2.png"
+              alt="Shishir Adhikari"
+              className="h-full w-full object-cover object-center"
+            />
+          </div>
+        </div>
+
+
+        {/* Content */}
+        <div className="order-2 max-w-2xl lg:order-1">
+
+          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.3em] text-primary">
+            Backend Developer
+          </p>
+
+
+          <h1 className="text-5xl font-black leading-[0.95] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+            Shishir{" "}
+            <span className="text-primary">
+              Adhikari
+            </span>
+          </h1>
+
+
+          <h2 className="mt-7 text-2xl font-bold leading-snug text-foreground sm:text-3xl">
+            Building web applications with{" "}
+            <span className="text-primary">
+              Laravel
+            </span>{" "}
+            and PHP.
+          </h2>
+
+
+          <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
+            Final-year BIT student focused on{" "}
+            <span className="font-medium text-foreground">
+              backend development
+            </span>
+            . I build APIs, database-driven systems, and maintainable web
+            applications with modern technologies.
+          </p>
+
+
+          <div className="mt-8 flex flex-wrap gap-4">
+
+            <a href="#projects">
+              <MainButton className="inline-flex items-center gap-2 px-7 py-4">
+                View Projects
+                <ArrowRight className="h-4 w-4" />
+              </MainButton>
+            </a>
+
+
+            <a
+              href="https://github.com/ShishirAdhikari12"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-border px-7 py-4 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+            >
+              <FaGithub className="h-4 w-4" />
+              GitHub
+            </a>
+
+
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-border px-7 py-4 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+            >
+              <Download className="h-4 w-4" />
+              Resume
+            </a>
+
+          </div>
+
+
+          <div className="mt-10 flex flex-wrap gap-3">
+            {technologies.map((tech) => (
+              <span
+                key={tech}
+                className="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+
+        </div>
+
+      </div>
+    </Section>
+  );
+};
+
+export default Hero;
