@@ -2,14 +2,46 @@ import MainButton from "../common/MainButton";
 import Section from "../common/Section";
 
 import { ArrowRight, Download } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import {
+  FaGithub,
+  FaLaravel,
+  FaPhp,
+  FaReact,
+  FaDocker,
+} from "react-icons/fa";
+import { SiMysql, SiPostman } from "react-icons/si";
 
 const technologies = [
-  "Laravel",
-  "PHP",
-  "REST APIs",
-  "MySQL",
-  "React",
+  {
+    name: "Laravel",
+    icon: FaLaravel,
+    color: "#FF2D20",
+  },
+  {
+    name: "PHP",
+    icon: FaPhp,
+    color: "#777BB4",
+  },
+  {
+    name: "React",
+    icon: FaReact,
+    color: "#61DAFB",
+  },
+  {
+    name: "MySQL",
+    icon: SiMysql,
+    color: "#4479A1",
+  },
+  {
+    name: "REST APIs",
+    icon: SiPostman,
+    color: "#FF6C37",
+  },
+  {
+    name: "Docker",
+    icon: FaDocker,
+    color: "#2496ED",
+  },
 ];
 
 const Hero = () => {
@@ -33,7 +65,7 @@ const Hero = () => {
         <div className="order-2 max-w-2xl lg:order-1">
 
           <p className="mb-5 text-sm font-semibold uppercase tracking-[0.3em] text-primary">
-            Backend Developer
+            Full-Stack Developer
           </p>
 
 
@@ -50,17 +82,21 @@ const Hero = () => {
             <span className="text-primary">
               Laravel
             </span>{" "}
-            and PHP.
+            and{" "}
+            <span className="text-primary">
+              React
+            </span>
+            .
           </h2>
 
 
           <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
-            Final-year BIT student focused on{" "}
+            Final-year BIT student focused on building{" "}
             <span className="font-medium text-foreground">
-              backend development
+              full-stack web applications
             </span>
-            . I build APIs, database-driven systems, and maintainable web
-            applications with modern technologies.
+            . I work with Laravel, React, databases, and modern technologies to create
+            maintainable software solutions.
           </p>
 
 
@@ -99,12 +135,16 @@ const Hero = () => {
 
 
           <div className="mt-10 flex flex-wrap gap-3">
-            {technologies.map((tech) => (
+            {technologies.map(({ name, icon: Icon, color }) => (
               <span
-                key={tech}
-                className="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
+                key={name}
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
               >
-                {tech}
+                <Icon
+                  className="h-5 w-5"
+                  color={color}
+                />
+                {name}
               </span>
             ))}
           </div>

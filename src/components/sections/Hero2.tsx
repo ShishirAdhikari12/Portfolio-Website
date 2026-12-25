@@ -28,23 +28,23 @@ const Hero = () => {
       <div className="mx-auto flex min-h-[85vh] max-w-5xl flex-col items-center justify-center text-center">
         {/* Role */}
         <p className="mb-6 text-sm font-semibold uppercase tracking-[0.35em] text-primary">
-          Backend Developer
+          Full-Stack Developer
         </p>
 
         {/* Heading */}
         <h1 className="max-w-4xl text-5xl font-black leading-tight tracking-tight text-foreground sm:text-6xl lg:text-7xl">
           Building reliable{" "}
-          <span className="text-primary">backend applications</span>
+          <span className="text-primary">full-stack applications</span>
           <br />
-          with Laravel.
+          with Laravel and React.
         </h1>
 
         {/* Description */}
         <p className="mt-8 max-w-2xl text-lg leading-8 text-muted-foreground">
           I&apos;m{" "}
           <span className="font-semibold text-foreground">Shishir Adhikari</span>
-          , a final-year BIT student focused on backend development with Laravel
-          and PHP. I build scalable web applications, design APIs, and write clean,
+          , a final-year BIT student focused on full-stack development with Laravel
+          and React. I build scalable web applications, design APIs, and write clean,
           maintainable code.
         </p>
 
