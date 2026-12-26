@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
+import { FaGithub as Github } from "react-icons/fa";
 
 const links = [
   { label: "About", href: "#about" },
@@ -7,117 +9,207 @@ const links = [
   { label: "Contact", href: "#contact" },
 ];
 
-function Navbar() {
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 16);
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <header className="fixed left-0 top-0 z-50 w-full px-4 pt-4 sm:px-6 lg:px-8">
-      <nav
-        className={[
-          "relative mx-auto max-w-5xl rounded-2xl border px-4 py-3 sm:px-5",
-          "transition-all duration-300",
-          scrolled
-            ? "border-border/70 bg-background/90 shadow-lg backdrop-blur-xl"
-            : "border-border/40 bg-background/60 backdrop-blur-md",
-        ].join(" ")}
-      >
-        <div className="flex items-center justify-between gap-4">
-          {/* Brand */}
-          <a
-            href="/"
-            className="shrink-0 text-sm font-semibold tracking-tight text-foreground sm:text-base"
-            onClick={() => setMobileOpen(false)}
+    <>
+      <header className="fixed inset-x-0 top-0 z-50 px-4 py-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-screen-2xl">
+
+          <nav
+            className={[
+              "flex h-20 items-center justify-between rounded-md border",
+              "bg-card/80 text-card-foreground backdrop-blur-xl",
+              "px-5 lg:px-8 transition-default",
+              scrolled && "shadow-lg",
+            ]
+              .filter(Boolean)
+              .join(" ")}
           >
-            Shishir Adhikari
-          </a>
+            {/* Logo */}
 
-          {/* Desktop Links */}
-          <div className="hidden items-center gap-7 md:flex">
-            {links.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-
-          {/* CTA + Mobile Menu Button */}
-          <div className="flex items-center gap-2">
             <a
-              href="#contact"
-              className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+              href="/"
+              className="group flex items-center gap-4 shrink-0"
             >
-              Let’s talk
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-primary-foreground font-semibold">
+                SA
+              </div>
+
+              <div className="hidden sm:block">
+                <p className="font-semibold text-2xl leading-none">
+                  Shishir Adhikari
+                </p>
+              </div>
             </a>
 
-            <button
-              type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-primary hover:text-primary md:hidden"
-              aria-label="Toggle navigation menu"
-              aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen((open) => !open)}
-            >
-              <span className="sr-only">Toggle menu</span>
-              <span className="relative block h-4 w-5">
-                <span
-                  className={[
-                    "absolute left-0 top-0 h-0.5 w-5 rounded-full bg-current transition-transform duration-300",
-                    mobileOpen ? "translate-y-2 rotate-45" : "",
-                  ].join(" ")}
-                />
-                <span
-                  className={[
-                    "absolute left-0 top-1.5 h-0.5 w-5 rounded-full bg-current transition-opacity duration-300",
-                    mobileOpen ? "opacity-0" : "opacity-100",
-                  ].join(" ")}
-                />
-                <span
-                  className={[
-                    "absolute left-0 top-3 h-0.5 w-5 rounded-full bg-current transition-transform duration-300",
-                    mobileOpen ? "-translate-y-2 -rotate-45" : "",
-                  ].join(" ")}
-                />
-              </span>
-            </button>
-          </div>
-        </div>
+            {/* Desktop */}
 
-        {/* Mobile Menu */}
-        <div
-          className={[
-            "md:hidden overflow-hidden transition-all duration-300",
-            mobileOpen ? "mt-4 max-h-64 opacity-100" : "max-h-0 opacity-0",
-          ].join(" ")}
-        >
-          <div className="flex flex-col gap-2 border-t border-border/60 pt-4">
-            {links.map((item) => (
+            <div className="hidden lg:flex items-center gap-2 rounded-md border bg-background p-1">
+              {links.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="
+                    rounded-md
+                    px-5
+                    py-2.5
+                    text-sm
+                    font-medium
+                    text-muted-foreground
+                    transition-default
+                    hover:bg-accent
+                    hover:text-accent-foreground
+                  "
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+
+            {/* Actions */}
+
+            <div className="hidden lg:flex items-center gap-3">
+
               <a
-                key={item.label}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
+                href="https://github.com/ShishirAdhikari12"
+                target="_blank"
+                rel="noreferrer"
+                className="
+                  flex
+                  h-11
+                  w-11
+                  items-center
+                  justify-center
+                  rounded-md
+                  border
+                  bg-background
+                  text-muted-foreground
+                  transition-default
+                  hover:bg-accent
+                  hover:text-accent-foreground
+                "
               >
-                {item.label}
+                <Github size={18} />
               </a>
-            ))}
+
+              <a
+                href="#contact"
+                className="
+                  rounded-md
+                  bg-primary
+                  px-5
+                  py-2.5
+                  text-sm
+                  font-medium
+                  text-primary-foreground
+                  transition-default
+                  hover:opacity-90
+                "
+              >
+                Let's Talk
+              </a>
+            </div>
+
+            {/* Mobile */}
+
+            <button
+              onClick={() => setOpen((v) => !v)}
+              className="
+                flex
+                h-11
+                w-11
+                items-center
+                justify-center
+                rounded-xl
+                border
+                bg-background
+                lg:hidden
+              "
+            >
+              {open ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      {/* Mobile Menu */}
+
+      <div
+        className={[
+          "fixed left-4 right-4 top-28 z-40 overflow-hidden rounded-3xl border bg-popover text-popover-foreground transition-all duration-300 lg:hidden",
+          open
+            ? "pointer-events-auto max-h-96 opacity-100"
+            : "pointer-events-none max-h-0 opacity-0",
+        ].join(" ")}
+      >
+        <div className="space-y-2 p-4">
+          {links.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className="
+                block
+                rounded-xl
+                px-4
+                py-3
+                text-muted-foreground
+                transition-default
+                hover:bg-accent
+                hover:text-accent-foreground
+              "
+            >
+              {item.label}
+            </a>
+          ))}
+
+          <div className="mt-4 flex items-center justify-between border-t pt-4">
+            <a
+              href="https://github.com/ShishirAdhikari12"
+              target="_blank"
+              rel="noreferrer"
+              className="
+                flex
+                h-11
+                w-11
+                items-center
+                justify-center
+                rounded-xl
+                border
+                bg-background
+              "
+            >
+              <Github size={18} />
+            </a>
+
+            <a
+              href="#contact"
+              onClick={() => setOpen(false)}
+              className="
+                rounded-xl
+                bg-primary
+                px-5
+                py-2.5
+                text-primary-foreground
+              "
+            >
+              Let's Talk
+            </a>
           </div>
         </div>
-      </nav>
-    </header>
+      </div>
+    </>
   );
 }
-
-export default Navbar;
