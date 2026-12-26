@@ -47,7 +47,7 @@ export default function Navbar() {
                 SA
               </div>
 
-              <div className="hidden sm:block">
+              <div className="">
                 <p className="font-semibold text-2xl leading-none">
                   Shishir Adhikari
                 </p>
@@ -123,7 +123,30 @@ export default function Navbar() {
             </div>
 
             {/* Mobile */}
-
+            <div className="lg:hidden flex items-center gap-2">
+            <div>
+              <a
+                href="https://github.com/ShishirAdhikari12"
+                target="_blank"
+                rel="noreferrer"
+                className="
+                  flex
+                  h-11
+                  w-11
+                  items-center
+                  justify-center
+                  rounded-md
+                  border
+                  bg-background
+                  text-muted-foreground
+                  transition-default
+                  hover:bg-accent
+                  hover:text-accent-foreground
+                "
+              >
+                <Github size={18} />
+              </a>
+            </div>
             <button
               onClick={() => setOpen((v) => !v)}
               className="
@@ -140,6 +163,7 @@ export default function Navbar() {
             >
               {open ? <X size={20} /> : <Menu size={20} />}
             </button>
+            </div>
           </nav>
         </div>
       </header>
