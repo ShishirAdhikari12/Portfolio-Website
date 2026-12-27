@@ -46,53 +46,11 @@ const technologies = [
 
 const Hero = () => {
   return (
-    <Section id="hero" className="md:pt-8">
+    <Section id="hero" className="md:pt-16">
       <div className="grid min-h-[calc(100vh-96px)] items-center gap-10 lg:grid-cols-[1fr_420px]">
 
-        {/* Image */}
-        <div className="order-1 flex justify-center lg:order-2 lg:justify-end">
-          <div className="relative flex items-center justify-center p-8 sm:p-10">
-
-            {/* Outer ring */}
-            <div className="pointer-events-none absolute inset-0 rounded-full border border-primary/30 shadow-[0_0_40px_hsl(var(--primary)/0.15)]" />
-
-            {/* Inner ring */}
-            <div className="pointer-events-none absolute inset-5 rounded-full border border-primary/20" />
-
-
-            {/* Laravel badge */}
-            <div className="absolute left-5 top-8 z-20 flex h-12 w-12 items-center justify-center rounded-md border border-border bg-card/90 shadow-lg backdrop-blur-sm lg:h-20 lg:w-20">
-              <FaLaravel className="h-6 w-6 lg:h-10 lg:w-10 text-[#FF2D20]" />
-            </div>
-
-
-            {/* React badge */}
-            <div className="absolute bottom-10 left-5 z-20 flex h-12 w-12 items-center justify-center rounded-md border border-border bg-card/90 shadow-lg backdrop-blur-sm lg:h-16 lg:w-16">
-              <FaReact className="h-6 w-6 lg:h-8 lg:w-8 text-[#61DAFB]" />
-            </div>
-
-
-            {/* Code badge */}
-            <div className="absolute right-3 top-12 z-20 flex h-12 w-12 items-center justify-center rounded-md border border-border bg-card/90 shadow-lg backdrop-blur-sm lg:h-16 lg:w-16">
-              <Code2 className="h-6 w-6 lg:h-6 lg:w-6 text-primary" />
-            </div>
-
-
-            {/* Profile image */}
-            <div className="relative aspect-square w-56 overflow-hidden rounded-full border border-border bg-card shadow-[0_0_60px_hsl(var(--primary)/0.25)] sm:w-56 lg:w-72 xl:w-sm">
-              <img
-                src="/profile2.png"
-                alt="Shishir Adhikari"
-                className="h-full w-full object-cover object-center"
-              />
-            </div>
-
-          </div>
-        </div>
-
-
         {/* Content */}
-        <div className="order-2 max-w-2xl lg:order-1">
+        <div className="order-1 max-w-2xl lg:order-1">
 
           <p className="mb-5 text-sm font-semibold uppercase tracking-[0.3em] text-primary">
             Full-Stack Developer
@@ -179,6 +137,48 @@ const Hero = () => {
             ))}
           </div>
 
+        </div>
+
+
+        {/* Image */}
+        <div className="order-2 flex justify-center lg:order-2 lg:justify-end">
+          <div className="relative flex items-center justify-center p-8 sm:p-10">
+
+            {/* Outer ring */}
+            <div className="pointer-events-none absolute inset-0 rounded-full border border-primary/30 shadow-[0_0_40px_hsl(var(--primary)/0.15)]" />
+
+            {/* Inner ring */}
+            <div className="pointer-events-none absolute inset-5 rounded-full border border-primary/20" />
+
+
+            {/* Laravel badge */}
+            <div className="absolute left-5 top-8 z-20 flex h-12 w-12 items-center justify-center rounded-md border border-border bg-card/90 shadow-lg backdrop-blur-sm lg:h-20 lg:w-20">
+              <FaLaravel className="h-6 w-6 lg:h-10 lg:w-10 text-[#FF2D20]" />
+            </div>
+
+
+            {/* React badge */}
+            <div className="absolute bottom-10 left-5 z-20 flex h-12 w-12 items-center justify-center rounded-md border border-border bg-card/90 shadow-lg backdrop-blur-sm lg:h-16 lg:w-16">
+              <FaReact className="h-6 w-6 lg:h-8 lg:w-8 text-[#61DAFB]" />
+            </div>
+
+
+            {/* Code badge */}
+            <div className="absolute right-3 top-12 z-20 flex h-12 w-12 items-center justify-center rounded-md border border-border bg-card/90 shadow-lg backdrop-blur-sm lg:h-16 lg:w-16">
+              <Code2 className="h-6 w-6 lg:h-6 lg:w-6 text-primary" />
+            </div>
+
+
+            {/* Profile image */}
+            <div className="relative aspect-square w-56 overflow-hidden rounded-full border border-border bg-card shadow-[0_0_60px_hsl(var(--primary)/0.25)] sm:w-56 lg:w-72 xl:w-sm">
+              <img
+                src="/profile2.png"
+                alt="Shishir Adhikari"
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+
+          </div>
         </div>
 
       </div>

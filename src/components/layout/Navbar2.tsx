@@ -48,7 +48,7 @@ export default function Navbar() {
               </div>
 
               <div className="">
-                <p className="font-semibold text-2xl leading-none">
+                <p className="font-semibold text-xl md:text-2xl leading-none">
                   Shishir Adhikari
                 </p>
               </div>
