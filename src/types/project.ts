@@ -11,4 +11,9 @@ export type Project = {
     github: string;
     liveDemo?: string;
   };
+  contributors?: {
+    name: string;
+    role: string;
+    github?: string;
+  }[];
 };

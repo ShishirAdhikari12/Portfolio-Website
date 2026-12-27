@@ -111,5 +111,22 @@ export const projects: Project[] = [
       github: "https://github.com/Foolmannn/mis-inventory-management-system",
       liveDemo: "https://mis-inventory-management-system.onrender.com/",
     },
+    contributors: [
+      {
+        name: "Shishir Adhikari",
+        role: "Backend",
+        github: "https://github.com/ShishirAdhikari12",
+      },
+      {
+        name: "Suman Pun Magar",
+        role: "Frontend",
+        github: "https://github.com/Foolmannn",
+      },
+      {
+        name: "Suman Giri",
+        role: "Testing and Documentation",
+        github: "https://github.com/Sumangiri1312",
+      },
+    ],
   },
 ];

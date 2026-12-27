@@ -1,6 +1,10 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { cn } from "@/lib/utils";
 import type { Project, ProjectStatus } from "@/types/project";
+import {
+  FaGithub as Github,
+  FaExternalLinkAlt as ExternalLinkAlt,
+} from "react-icons/fa";
 
 const statusStyles: Record<ProjectStatus, string> = {
   Live: "border-sky-500/25 bg-sky-500/10 text-sky-400",
@@ -9,17 +13,26 @@ const statusStyles: Record<ProjectStatus, string> = {
   "Team Project": "border-violet-500/25 bg-violet-500/10 text-violet-400",
 };
 
+const primaryButton =
+  "inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card";
+
+const outlineButton =
+  "inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card";
+
 interface CardProps {
   project: Project;
   className?: string;
 }
 
-export default function ProjectCard({ project, className }: CardProps) {
+export default function ProjectCard({
+  project,
+  className,
+}: CardProps) {
   return (
     <Dialog.Root>
       <article
         className={cn(
-          "group flex h-full min-h-[22rem] flex-col rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:-translate-y-1 hover:border-primary/60 sm:p-6",
+          "group flex h-full min-h-88 flex-col rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:-translate-y-1 hover:border-primary/60 hover:shadow-lg sm:p-6",
           className
         )}
       >
@@ -42,11 +55,11 @@ export default function ProjectCard({ project, className }: CardProps) {
           </p>
         </div>
 
-        <div className="mt-4 flex flex-wrap content-start gap-2">
+        <div className="mt-4 flex flex-wrap gap-2">
           {project.stack.slice(0, 5).map((item) => (
             <span
               key={item}
-              className="max-w-full rounded-full border border-border bg-background px-3 py-1 text-xs text-muted-foreground"
+              className="rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground"
             >
               {item}
             </span>
@@ -54,30 +67,33 @@ export default function ProjectCard({ project, className }: CardProps) {
         </div>
 
         <div className="mt-auto flex flex-wrap gap-2 pt-5">
-          <Dialog.Trigger className="inline-flex items-center justify-center rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+          <Dialog.Trigger className={primaryButton}>
             Project Details
           </Dialog.Trigger>
+
           <a
             href={project.links.github}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`View ${project.title} on GitHub`}
-            className="inline-flex items-center justify-center rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+            className={outlineButton}
           >
+            <Github className="size-4" />
             GitHub
           </a>
 
-          {project.links.liveDemo ? (
+          {project.links.liveDemo && (
             <a
               href={project.links.liveDemo}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View the live demo of ${project.title}`}
-              className="inline-flex items-center justify-center rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+              className={outlineButton}
             >
+              <ExternalLinkAlt className="size-3.5" />
               Live Demo
             </a>
-          ) : null}
+          )}
         </div>
       </article>
 
@@ -155,22 +171,86 @@ export default function ProjectCard({ project, className }: CardProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View ${project.title} on GitHub`}
-              className="inline-flex items-center justify-center rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+              className={outlineButton}
             >
+              <Github className="size-4" />
               GitHub
             </a>
-            {project.links.liveDemo ? (
+
+            {project.links.liveDemo && (
               <a
                 href={project.links.liveDemo}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`View the live demo of ${project.title}`}
-                className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+                className={primaryButton}
               >
+                <ExternalLinkAlt className="size-3.5" />
                 Live Demo
               </a>
-            ) : null}
+            )}
           </div>
+
+          {/* contribotors and their roles and link to github with github icon */}
+          {project.contributors?.length ? (
+            <section className="mt-6">
+              <h4 className="text-sm font-semibold text-foreground">
+                Contributors
+              </h4>
+
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {project.contributors.map((contributor) => {
+                  const cardClasses =
+                    "group flex items-center justify-between rounded-xl border border-border bg-background p-4 transition-colors";
+
+                  const content = (
+                    <>
+                      <div className="flex min-w-0 items-center gap-3">
+                        <div className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-card">
+                          <Github className="size-5 text-muted-foreground transition-colors group-hover:text-primary" />
+                        </div>
+
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-medium text-foreground">
+                            {contributor.name}
+                          </p>
+
+                          <p className="text-xs text-muted-foreground">
+                            {contributor.role}
+                          </p>
+                        </div>
+                      </div>
+
+                      {contributor.github && (
+                        <Github className="size-4 shrink-0 text-muted-foreground opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100" />
+                      )}
+                    </>
+                  );
+
+                  return contributor.github ? (
+                    <a
+                      key={contributor.github}
+                      href={contributor.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit ${contributor.name}'s GitHub profile`}
+                      className={`${cardClasses} hover:border-primary`}
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <div
+                      key={contributor.name}
+                      className={cardClasses}
+                    >
+                      {content}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          ) : null}
+
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>
