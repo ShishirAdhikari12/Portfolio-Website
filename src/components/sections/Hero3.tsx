@@ -61,25 +61,25 @@ const Hero = () => {
 
 
             {/* Laravel badge */}
-            <div className="absolute left-5 top-8 z-20 flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-card/90 shadow-lg backdrop-blur-sm lg:h-24 lg:w-24">
+            <div className="absolute left-5 top-8 z-20 flex h-12 w-12 items-center justify-center rounded-md border border-border bg-card/90 shadow-lg backdrop-blur-sm lg:h-20 lg:w-20">
               <FaLaravel className="h-6 w-6 lg:h-10 lg:w-10 text-[#FF2D20]" />
             </div>
 
 
             {/* React badge */}
-            <div className="absolute bottom-10 left-5 z-20 flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-card/90 shadow-lg backdrop-blur-sm lg:h-24 lg:w-24">
-              <FaReact className="h-6 w-6 lg:h-10 lg:w-10 text-[#61DAFB]" />
+            <div className="absolute bottom-10 left-5 z-20 flex h-12 w-12 items-center justify-center rounded-md border border-border bg-card/90 shadow-lg backdrop-blur-sm lg:h-16 lg:w-16">
+              <FaReact className="h-6 w-6 lg:h-8 lg:w-8 text-[#61DAFB]" />
             </div>
 
 
             {/* Code badge */}
-            <div className="absolute right-3 top-12 z-20 flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-card/90 shadow-lg backdrop-blur-sm lg:h-24 lg:w-24">
-              <Code2 className="h-6 w-6 lg:h-10 lg:w-10 text-primary" />
+            <div className="absolute right-3 top-12 z-20 flex h-12 w-12 items-center justify-center rounded-md border border-border bg-card/90 shadow-lg backdrop-blur-sm lg:h-16 lg:w-16">
+              <Code2 className="h-6 w-6 lg:h-6 lg:w-6 text-primary" />
             </div>
 
 
             {/* Profile image */}
-            <div className="relative aspect-square w-56 overflow-hidden rounded-full border border-border bg-card shadow-[0_0_60px_hsl(var(--primary)/0.25)] sm:w-72 lg:w-sm xl:w-lg">
+            <div className="relative aspect-square w-56 overflow-hidden rounded-full border border-border bg-card shadow-[0_0_60px_hsl(var(--primary)/0.25)] sm:w-56 lg:w-72 xl:w-sm">
               <img
                 src="/profile2.png"
                 alt="Shishir Adhikari"
