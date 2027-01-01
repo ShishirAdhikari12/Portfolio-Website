@@ -2,6 +2,35 @@ import type { Project } from "@/types/project";
 
 export const projects: Project[] = [
   {
+    status: "Live",
+    title: "Agro Farm Management",
+    description:
+      "A farm management platform that allows agricultural businesses to manage products, gallery content, and farm information through a secure admin dashboard.",
+    stack: [
+      "Laravel 13",
+      "PHP",
+      "Filament",
+      "Tailwind CSS",
+      "MySQL",
+      "Spatie MediaLibrary",
+      "Docker",
+    ],
+    keyFeatures: [
+      "Admin dashboard",
+      "Product management",
+      "Gallery management",
+      "Role-based access control",
+      "Media optimization",
+      "SEO-friendly public pages",
+    ],
+    purpose:
+      "Built to design a complete business management system with Laravel architecture, relational database design, authorization, and content management workflows.",
+    links: {
+      github: "https://github.com/ShishirAdhikari12/agro-farm-management",
+      liveDemo: "https://sirjanshil-agro-farm.onrender.com/"
+    },
+  },
+  {
     status: "In Progress",
     title: "KinmelHub",
     description:
