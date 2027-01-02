@@ -27,7 +27,8 @@ export const projects: Project[] = [
       "Built to design a complete business management system with Laravel architecture, relational database design, authorization, and content management workflows.",
     links: {
       github: "https://github.com/ShishirAdhikari12/agro-farm-management",
-      liveDemo: "https://sirjanshil-agro-farm.onrender.com/"
+      liveDemo: "https://sirjanshil-agro-farm.onrender.com/",
+      admin: "https://sirjanshil-agro-farm.onrender.com/admin",
     },
   },
   {

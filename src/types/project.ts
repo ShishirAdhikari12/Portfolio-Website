@@ -10,6 +10,7 @@ export type Project = {
   links: {
     github: string;
     liveDemo?: string;
+    admin?: string;
   };
   contributors?: {
     name: string;

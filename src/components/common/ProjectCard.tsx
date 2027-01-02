@@ -5,6 +5,7 @@ import {
   FaGithub as Github,
   FaExternalLinkAlt as ExternalLinkAlt,
 } from "react-icons/fa";
+import { Shield } from "lucide-react";
 
 const statusStyles: Record<ProjectStatus, string> = {
   Live: "border-sky-500/25 bg-sky-500/10 text-sky-400",
@@ -92,6 +93,19 @@ export default function ProjectCard({
             >
               <ExternalLinkAlt className="size-3.5" />
               Live Demo
+            </a>
+          )}
+
+          {project.links.admin && (
+            <a
+              href={project.links.admin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View the admin panel of ${project.title}`}
+              className={outlineButton}
+            >
+              <Shield className="size-3.5" />
+              Admin Panel
             </a>
           )}
         </div>
